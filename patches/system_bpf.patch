@@ -1,0 +1,26 @@
+diff --git a/loader/Loader.cpp b/loader/Loader.cpp
+index 51e9d92..7f07658 100644
+--- a/loader/Loader.cpp
++++ b/loader/Loader.cpp
+@@ -1006,6 +1006,10 @@ void initLogging() {
+ }
+ 
+ void createBpfFsSubDirectories() {
++    if (!android::bpf::isBpfSupported()) {
++        ALOGW("Kernel < 4.9 lacks eBPF; skipping createBpfFsSubDirectories");
++        return;
++    }
+     for (const auto& location : android::bpf::locations) {
+         if (android::bpf::createSysFsBpfSubDir(location.prefix)) {
+             exit(120);
+@@ -1014,6 +1018,10 @@ void createBpfFsSubDirectories() {
+ }
+ 
+ void legacyBpfLoader() {
++    if (!android::bpf::isBpfSupported()) {
++        ALOGW("Kernel < 4.9 lacks eBPF; skipping legacyBpfLoader");
++        return;
++    }
+     // Load all ELF objects, create programs and maps, and pin them
+     for (const auto& location : android::bpf::locations) {
+         if (android::bpf::loadAllElfObjects(location)) {
