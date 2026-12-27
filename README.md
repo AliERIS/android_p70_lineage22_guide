@@ -19,31 +19,31 @@ Lenovo P70-A (`p70` / `pisety` / MediaTek MT6752 64-bit) için **LineageOS 22.2 
 
 ## Hazır Derlenmiş Dosyalar (Releases)
 
-Kendi derlemenizi almak istemiyorsanız [**Releases**](../../releases) sayfasından hazır derlenmiş dosyaları indirebilirsiniz (`v20261226`):
+Kendi derlemenizi almak istemiyorsanız [**Releases**](../../releases) sayfasından hazır derlenmiş dosyaları indirebilirsiniz (`v20261227`):
 
 | Dosya | Açıklama |
 |---|---|
-| `lineage-22.2-20261226-UNOFFICIAL-p70.zip` | TWRP üzerinden kurulabilir LineageOS 22.2 ROM paketi (`804 MB`) |
+| `lineage-22.2-20261227-UNOFFICIAL-p70.zip` | TWRP üzerinden kurulabilir LineageOS 22.2 ROM paketi (`804 MB`) |
 | `boot.img` | Çekirdek ve ramdisk içeren `boot` imajı (`8.6 MB`) |
-| `lineage-22.2-20261226-UNOFFICIAL-p70.zip.sha256sum` | SHA-256 doğrulama özeti |
+| `lineage-22.2-20261227-UNOFFICIAL-p70.zip.sha256sum` | SHA-256 doğrulama özeti |
 
 ### TWRP Üzerinden Kurulum
 
 1. İndirdiğiniz ZIP dosyasının bütünlüğünü doğrulayın:
    ```bash
-   sha256sum -c lineage-22.2-20261226-UNOFFICIAL-p70.zip.sha256sum
+   sha256sum -c lineage-22.2-20261227-UNOFFICIAL-p70.zip.sha256sum
    ```
 2. Cihazda TWRP açın ve temiz kurulum için **Wipe > Format Data** (veya Wipe: `Dalvik / ART Cache`, `Cache`, `System`, `Data`) yapın.
 3. ZIP paketini cihaza atıp kurun veya ADB Sideload kullanın:
    ```bash
-   adb sideload lineage-22.2-20261226-UNOFFICIAL-p70.zip
+   adb sideload lineage-22.2-20261227-UNOFFICIAL-p70.zip
    ```
 4. İsteğe bağlı olarak Android 15 uyumlu GApps paketini flaslayın, ardından **Reboot System** seçin (ilk açılış birkaç dakika sürebilir).
 
 ## Durum ve Özellikler
 
-- **Temel Sistem:** Android 15 QPR2 (`BP1A.250505.005`) / LineageOS `22.2-20261226-UNOFFICIAL-p70` (`ro.adb.secure=1`)
-- **Çekirdek:** Linux `3.10.108` (`P70_pie_defconfig`, `/system` imajı `2101809696` bayt `< 2048 MiB`)
+- **Temel Sistem:** Android 15 QPR2 (`BP1A.250505.005`) / LineageOS `22.2-20261227-UNOFFICIAL-p70` (`ro.adb.secure=1`)
+- **Çekirdek:** Linux `3.10.108` (`P70_pie_defconfig`, `/system` imajı `2101821440` bayt `< 2048 MiB`)
 - **Doğrulanan Bileşenler:**
   - Ekran & HWUI (Mali-T760 GPU, `720x1280` 320dpi, `FB_NO_YWRAP`, passthrough HWC2)
   - Wi-Fi (AIDL `wpa_supplicant`, Linux 3.10 için eBPF / `ADnsHelper_init` / `IFA_FLAGS` ve `NetworkStatsFactory` `-EOPNOTSUPP` uyumluluğu ile DHCP ve internet bağlantısı)
